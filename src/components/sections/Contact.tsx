@@ -8,10 +8,10 @@ import {
   MapPin,
   Clock,
   Mail,
-  MessageCircle,
-  CheckCircle,
   ArrowRight,
   Sparkles,
+  Star,
+  CheckCircle,
 } from "lucide-react";
 
 export default function Contact() {
@@ -28,41 +28,46 @@ export default function Contact() {
   const contactInfo = [
     {
       icon: Phone,
-      title: "Phone",
+      title: "Call Us",
       value: "0913750500",
       link: "tel:0913750500",
-      color: "from-green-400 to-green-600",
+      gradient: "from-green-400 to-green-600",
     },
     {
       icon: Send,
       title: "Telegram",
       value: "@AdemBilisumaFurniture",
       link: "https://t.me/AdemBilisumaFurniture",
-      color: "from-blue-400 to-blue-600",
+      gradient: "from-blue-400 to-blue-600",
     },
     {
       icon: MapPin,
-      title: "Location",
-      value: "Addis Ababa, Ethiopia",
+      title: "Visit Us",
+      value: "Adama, Ethiopia",
       link: "#",
-      color: "from-red-400 to-red-600",
+      gradient: "from-red-400 to-red-600",
     },
     {
       icon: Clock,
       title: "Working Hours",
       value: "Mon - Sat: 8AM - 6PM",
       link: "#",
-      color: "from-purple-400 to-purple-600",
+      gradient: "from-purple-400 to-purple-600",
     },
   ];
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    // Handle form submission
     setTimeout(() => {
       setIsSubmitting(false);
       alert("Message sent! We will contact you soon.");
+      setFormData({
+        name: "",
+        phone: "",
+        service: "Majlis Furniture",
+        message: "",
+      });
     }, 1500);
   };
 
@@ -81,13 +86,13 @@ export default function Contact() {
     <section
       ref={sectionRef}
       id="contact"
-      className="relative py-20 md:py-24 overflow-hidden bg-gradient-to-b from-white via-luxury-50/20 to-white"
+      className="relative py-20 md:py-24 overflow-hidden bg-gradient-to-b from-white via-luxury-50/40 to-white"
     >
-      {/* Background Decorations */}
-      <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-gradient-radial from-luxury-100/20 to-transparent rounded-full blur-3xl" />
-      <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-gradient-radial from-blue-100/20 to-transparent rounded-full blur-3xl" />
+      {/* Decorative Background */}
+      <div className="absolute top-0 right-0 w-96 h-96 bg-luxury-200/30 rounded-full blur-3xl" />
+      <div className="absolute bottom-0 left-0 w-96 h-96 bg-luxury-300/30 rounded-full blur-3xl" />
 
-      {/* Subtle Pattern */}
+      {/* Pattern */}
       <div className="absolute inset-0 opacity-5">
         <div
           className="absolute inset-0"
@@ -99,397 +104,299 @@ export default function Contact() {
       </div>
 
       <div className="container-custom relative z-10">
-        {/* UNIQUE Section Header - Center Aligned with Icon */}
+        {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8 }}
-          className="text-center mb-20"
+          className="text-center mb-16"
         >
-          {/* Icon Circle */}
           <motion.div
-            initial={{ opacity: 0, scale: 0 }}
+            initial={{ opacity: 0, scale: 0.8 }}
             animate={isInView ? { opacity: 1, scale: 1 } : {}}
-            transition={{ delay: 0.2, type: "spring", stiffness: 200 }}
-            className="inline-block mb-8"
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="inline-flex items-center gap-2 bg-gradient-to-r from-luxury-500 to-luxury-600 px-6 py-2 rounded-full mb-6 shadow-lg"
           >
-            <div className="relative">
-              {/* Outer Ring */}
-              <div className="absolute inset-0 bg-gradient-to-r from-luxury-400 to-luxury-600 rounded-full blur-2xl opacity-30 animate-pulse" />
-
-              {/* Main Circle */}
-              <div className="relative w-24 h-24 bg-gradient-to-br from-luxury-500 to-luxury-600 rounded-full flex items-center justify-center shadow-2xl">
-                <MessageCircle className="w-12 h-12 text-white" />
-              </div>
-
-              {/* Floating Dots */}
-              <motion.div
-                animate={{ rotate: 360 }}
-                transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-                className="absolute inset-0"
-              >
-                {[0, 60, 120, 180, 240, 300].map((deg, i) => (
-                  <div
-                    key={i}
-                    className="absolute w-3 h-3 bg-luxury-400 rounded-full"
-                    style={{
-                      top: "50%",
-                      left: "50%",
-                      transform: `translate(-50%, -50%) rotate(${deg}deg) translateY(-60px)`,
-                    }}
-                  />
-                ))}
-              </motion.div>
-            </div>
-          </motion.div>
-
-          {/* Badge */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ delay: 0.4 }}
-            className="inline-flex items-center gap-2 bg-white px-6 py-3 rounded-full shadow-lg border border-luxury-200 mb-6"
-          >
-            <Sparkles className="w-4 h-4 text-luxury-600" />
-            <span className="text-sm font-bold text-luxury-700 uppercase tracking-wider">
-              Get In Touch
+            <Sparkles className="w-4 h-4 text-gradient-gold" />
+            <span className="text-sm font-bold text-gradient-gold uppercase tracking-wider">
+              Contact Us
             </span>
-            <Sparkles className="w-4 h-4 text-luxury-600" />
           </motion.div>
 
-          {/* Title */}
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ delay: 0.5 }}
-            className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-6"
+            transition={{ delay: 0.3 }}
+            className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-4"
           >
-            Let's Create{" "}
-            <span className="relative inline-block">
-              <span className="bg-gradient-to-r from-luxury-600 via-luxury-500 to-luxury-600 bg-clip-text text-transparent">
-                Something Amazing
-              </span>
-              <motion.div
-                initial={{ scaleX: 0 }}
-                animate={isInView ? { scaleX: 1 } : {}}
-                transition={{ delay: 1, duration: 0.8 }}
-                className="absolute -bottom-2 left-0 right-0 h-1 bg-gradient-to-r from-luxury-400 via-luxury-500 to-luxury-600 rounded-full"
-              />
-            </span>
+            Get in <span className="text-gradient-gold">Touch</span>
           </motion.h2>
 
-          {/* Subtitle */}
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ delay: 0.6 }}
-            className="text-xl text-gray-600 max-w-2xl mx-auto leading-relaxed"
+            transition={{ delay: 0.4 }}
+            className="text-xl text-gray-600 max-w-2xl mx-auto"
           >
-            Ready to transform your space? Let's discuss your vision and bring
-            it to life with our expert craftsmanship.
+            Ready to start your project? We'd love to hear from you.
           </motion.p>
-
-          {/* Decorative Lines */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={isInView ? { opacity: 1 } : {}}
-            transition={{ delay: 0.8 }}
-            className="flex items-center justify-center gap-4 mt-8"
-          >
-            <motion.div
-              initial={{ scaleX: 0 }}
-              animate={isInView ? { scaleX: 1 } : {}}
-              transition={{ delay: 1, duration: 0.6 }}
-              className="h-px w-24 bg-gradient-to-r from-transparent to-luxury-400"
-            />
-            <div className="w-2 h-2 bg-luxury-500 rounded-full" />
-            <motion.div
-              initial={{ scaleX: 0 }}
-              animate={isInView ? { scaleX: 1 } : {}}
-              transition={{ delay: 1, duration: 0.6 }}
-              className="h-px w-24 bg-gradient-to-l from-transparent to-luxury-400"
-            />
-          </motion.div>
         </motion.div>
 
-        {/* Main Content Grid */}
-        <div className="grid lg:grid-cols-2 gap-12 xl:gap-16">
-          {/* Left Column - Contact Info */}
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.3 }}
-            className="space-y-8"
-          >
-            {/* Main Contact Card */}
-            <div className="relative bg-white rounded-3xl shadow-xl border border-luxury-100 overflow-hidden">
-              <div className="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-luxury-400 via-luxury-500 to-luxury-600" />
-
-              <div className="p-8 md:p-10">
-                <div className="flex items-center gap-4 mb-6">
-                  <div className="p-4 bg-gradient-to-br from-luxury-500 to-luxury-600 rounded-2xl shadow-lg">
-                    <Phone className="w-7 h-7 text-white" />
-                  </div>
-                  <div>
-                    <h3 className="text-2xl font-bold text-gray-900">
-                      Contact Information
-                    </h3>
-                    <p className="text-sm text-luxury-600 font-semibold">
-                      We're here to help
-                    </p>
-                  </div>
-                </div>
-
-                <p className="text-gray-600 mb-8 leading-relaxed">
-                  Reach out to us for custom designs, orders, or any inquiries.
-                  Our team is ready to assist you in creating the perfect Majlis
-                  furniture.
-                </p>
-
-                {/* Contact Methods */}
-                <div className="space-y-4">
-                  {contactInfo.map((info, index) => {
-                    const Icon = info.icon;
-                    return (
-                      <motion.a
-                        key={index}
-                        href={info.link}
-                        target={
-                          info.link.startsWith("http") ? "_blank" : undefined
-                        }
-                        rel={
-                          info.link.startsWith("http")
-                            ? "noopener noreferrer"
-                            : undefined
-                        }
-                        initial={{ opacity: 0, x: -20 }}
-                        animate={isInView ? { opacity: 1, x: 0 } : {}}
-                        transition={{ duration: 0.5, delay: 0.5 + index * 0.1 }}
-                        className="group flex items-center gap-4 p-5 rounded-xl hover:bg-luxury-50 transition-all duration-300 border border-transparent hover:border-luxury-200"
-                      >
-                        <div
-                          className={`w-14 h-14 bg-gradient-to-br ${info.color} rounded-xl flex items-center justify-center text-white flex-shrink-0 group-hover:scale-110 group-hover:rotate-6 transition-all duration-300 shadow-lg`}
-                        >
-                          <Icon className="w-7 h-7" />
-                        </div>
-                        <div className="flex-1">
-                          <p className="text-sm text-gray-500 mb-1 font-medium">
-                            {info.title}
-                          </p>
-                          <p className="font-bold text-gray-900 group-hover:text-luxury-700 transition-colors">
-                            {info.value}
-                          </p>
-                        </div>
-                        <ArrowRight className="w-5 h-5 text-gray-400 group-hover:text-luxury-600 group-hover:translate-x-1 transition-all" />
-                      </motion.a>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
-
-            {/* Quick Action Card */}
+        {/* Main Content */}
+        <div className="max-w-6xl mx-auto">
+          <div className="grid lg:grid-cols-5 gap-8 lg:gap-12">
+            {/* Left - Contact Info (2 columns) */}
             <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.8, delay: 0.9 }}
-              className="relative bg-gradient-to-br from-gray-900 via-luxury-900 to-gray-900 rounded-3xl p-8 md:p-10 overflow-hidden"
+              initial={{ opacity: 0, x: -50 }}
+              animate={isInView ? { opacity: 1, x: 0 } : {}}
+              transition={{ duration: 0.8, delay: 0.3 }}
+              className="lg:col-span-2 space-y-6"
             >
-              {/* Background Pattern */}
-              <div className="absolute inset-0 opacity-10">
-                <div
-                  className="absolute inset-0"
-                  style={{
-                    backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c5a572' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
-                  }}
-                />
+              <div className="relative">
+                <div className="absolute -inset-4 bg-gradient-to-br from-luxury-100 to-luxury-50 rounded-3xl -z-10 opacity-50" />
+                <div className="bg-white rounded-2xl p-6 border-2 border-luxury-200 shadow-lg">
+                  <h3 className="text-2xl font-bold text-gray-900 mb-2">
+                    Let's Talk
+                  </h3>
+                  <p className="text-gray-600">
+                    Have a question or ready to start your custom furniture
+                    project? Reach out to us using any of the methods below.
+                  </p>
+                </div>
               </div>
 
-              {/* Decorative Orbs */}
-              <div className="absolute top-0 left-0 w-32 h-32 bg-luxury-500/20 rounded-full blur-3xl" />
-              <div className="absolute bottom-0 right-0 w-40 h-40 bg-luxury-600/20 rounded-full blur-3xl" />
+              {/* Contact Cards */}
+              <div className="space-y-4">
+                {contactInfo.map((info, index) => {
+                  const Icon = info.icon;
+                  return (
+                    <motion.a
+                      key={index}
+                      href={info.link}
+                      target={
+                        info.link.startsWith("http") ? "_blank" : undefined
+                      }
+                      rel={
+                        info.link.startsWith("http")
+                          ? "noopener noreferrer"
+                          : undefined
+                      }
+                      initial={{ opacity: 0, y: 20 }}
+                      animate={isInView ? { opacity: 1, y: 0 } : {}}
+                      transition={{ delay: 0.5 + index * 0.1 }}
+                      className="group flex items-center gap-4 p-5 bg-white rounded-xl border-2 border-gray-100 hover:border-luxury-300 hover:shadow-lg transition-all duration-300"
+                    >
+                      <div
+                        className={`w-12 h-12 bg-gradient-to-br ${info.gradient} rounded-xl flex items-center justify-center shadow-md group-hover:scale-110 transition-transform`}
+                      >
+                        <Icon className="w-6 h-6 text-white" />
+                      </div>
+                      <div className="flex-1">
+                        <p className="text-sm text-gray-500 font-medium">
+                          {info.title}
+                        </p>
+                        <p className="font-semibold text-gray-900 group-hover:text-luxury-700 transition-colors">
+                          {info.value}
+                        </p>
+                      </div>
+                      <ArrowRight className="w-5 h-5 text-gray-400 group-hover:text-luxury-600 group-hover:translate-x-1 transition-all" />
+                    </motion.a>
+                  );
+                })}
+              </div>
 
-              <div className="relative">
-                <div className="flex items-center gap-3 mb-4">
-                  <CheckCircle className="w-8 h-8 text-luxury-400" />
-                  <CheckCircle className="w-6 h-6 text-luxury-400" />
-                  <CheckCircle className="w-4 h-4 text-luxury-400" />
+              {/* Quick Stats */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={isInView ? { opacity: 1, y: 0 } : {}}
+                transition={{ delay: 0.9 }}
+                className="grid grid-cols-2 gap-4"
+              >
+                <div className="relative overflow-hidden p-5 bg-gradient-to-br from-luxury-500 to-luxury-600 rounded-xl text-white text-center shadow-lg">
+                  <div className="absolute top-0 right-0 w-20 h-20 bg-white/10 rounded-full -mr-10 -mt-10" />
+                  <div className="relative">
+                    <div className="text-3xl font-bold mb-1 text-gradient-gold">
+                      24h
+                    </div>
+                    <div className="text-sm opacity-90 text-black">
+                      Response Time
+                    </div>
+                  </div>
                 </div>
+                <div className="relative overflow-hidden p-5 bg-gradient-to-br from-luxury-600 to-luxury-700 rounded-xl text-white text-center shadow-lg">
+                  <div className="absolute bottom-0 left-0 w-20 h-20 bg-white/10 rounded-full -ml-10 -mb-10" />
+                  <div className="relative">
+                    <div className="text-3xl font-bold mb-1 text-gradient-gold">
+                      100%
+                    </div>
+                    <div className="text-sm opacity-90 text-black">
+                      Satisfaction
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
 
-                <h4 className="text-2xl md:text-3xl font-bold text-white mb-3 drop-shadow-lg">
-                  Quick Response Guaranteed
-                </h4>
-                <p className="text-gray-300 mb-6 leading-relaxed drop-shadow">
-                  Get expert advice and quotes within 24 hours. We value your
-                  time and are committed to prompt, professional service.
-                </p>
+              {/* Rating Card */}
+            </motion.div>
+            {/* Right - Contact Form (3 columns) */}
+            <motion.div
+              initial={{ opacity: 0, x: 50 }}
+              animate={isInView ? { opacity: 1, x: 0 } : {}}
+              transition={{ duration: 0.8, delay: 0.4 }}
+              className="lg:col-span-3"
+            >
+              <div className="relative">
+                {/* Decorative border */}
+                <div className="absolute -inset-1 bg-gradient-to-r from-luxury-400 via-luxury-500 to-luxury-600 rounded-2xl opacity-20 blur" />
 
-                <div className="space-y-3">
-                  <a
-                    href="tel:0913750500"
-                    className="group flex items-center justify-center gap-3 w-full bg-gradient-to-r from-luxury-500 to-luxury-600 text-white px-6 py-4 rounded-full font-bold hover:shadow-lg hover:scale-105 transition-all"
-                  >
-                    <Phone className="w-5 h-5" />
-                    <span>Call Now: 0913750500</span>
-                  </a>
+                <div className="relative bg-white rounded-2xl border-2 border-luxury-200 p-8 shadow-xl">
+                  <div className="mb-8">
+                    <div className="flex items-center gap-3 mb-4">
+                      <div className="p-2 bg-gradient-to-br from-luxury-500 to-luxury-600 rounded-lg">
+                        <Mail className="w-6 h-6 text-white" />
+                      </div>
+                      <div>
+                        <h3 className="text-2xl font-bold text-gray-900">
+                          Send a Message
+                        </h3>
+                        <p className="text-sm text-luxury-600 font-semibold">
+                          We'll respond within 24 hours
+                        </p>
+                      </div>
+                    </div>
+                  </div>
 
-                  <a
-                    href="https://t.me/AdemBilisumaFurniture"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-3 w-full bg-white/10 backdrop-blur-sm text-white px-6 py-4 rounded-full font-bold border-2 border-white/30 hover:bg-white/20 transition-all"
-                  >
-                    <Send className="w-5 h-5" />
-                    <span>Message on Telegram</span>
-                  </a>
+                  <form onSubmit={handleSubmit} className="space-y-6">
+                    {/* Name & Phone Row */}
+                    <div className="grid md:grid-cols-2 gap-6">
+                      <div>
+                        <label className="block text-sm font-semibold text-gray-700 mb-2">
+                          Full Name <span className="text-luxury-600">*</span>
+                        </label>
+                        <input
+                          type="text"
+                          name="name"
+                          value={formData.name}
+                          onChange={handleChange}
+                          required
+                          className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-luxury-500 focus:border-luxury-500 transition-all outline-none hover:border-luxury-300"
+                          placeholder="Your name"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-sm font-semibold text-gray-700 mb-2">
+                          Phone Number{" "}
+                          <span className="text-luxury-600">*</span>
+                        </label>
+                        <input
+                          type="tel"
+                          name="phone"
+                          value={formData.phone}
+                          onChange={handleChange}
+                          required
+                          className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-luxury-500 focus:border-luxury-500 transition-all outline-none hover:border-luxury-300"
+                          placeholder="Your phone"
+                        />
+                      </div>
+                    </div>
+
+                    {/* Service Select */}
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">
+                        Service <span className="text-luxury-600">*</span>
+                      </label>
+                      <select
+                        name="service"
+                        value={formData.service}
+                        onChange={handleChange}
+                        className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-luxury-500 focus:border-luxury-500 transition-all outline-none bg-white hover:border-luxury-300"
+                      >
+                        <option>Majlis Furniture</option>
+                        <option>Custom Furniture Designs</option>
+                        <option>Special Design Solutions</option>
+                        <option>General Inquiry</option>
+                      </select>
+                    </div>
+
+                    {/* Message Textarea */}
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">
+                        Message <span className="text-luxury-600">*</span>
+                      </label>
+                      <textarea
+                        name="message"
+                        value={formData.message}
+                        onChange={handleChange}
+                        required
+                        rows={5}
+                        className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-luxury-500 focus:border-luxury-500 transition-all resize-none outline-none hover:border-luxury-300"
+                        placeholder="Tell us about your project..."
+                      ></textarea>
+                    </div>
+
+                    {/* Submit Button */}
+                    <button
+                      type="submit"
+                      disabled={isSubmitting}
+                      className="group w-full bg-gradient-to-r from-luxury-500 to-luxury-600 hover:from-luxury-600 hover:to-luxury-700 text-white py-4 rounded-xl font-bold text-lg transition-all hover:shadow-xl hover:scale-[1.02] flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed relative overflow-hidden"
+                    >
+                      <span className="relative z-10 flex items-center gap-2">
+                        {isSubmitting ? (
+                          <>
+                            <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                            Sending...
+                          </>
+                        ) : (
+                          <>
+                            {/* <Send className="w-5 h-5 bg-gradient-gold" /> */}
+                            <span className="bg-gradient-gold text-white px-4 py-2 rounded-lg">
+                              Send Message
+                            </span>
+                          </>
+                        )}
+                      </span>
+                      {!isSubmitting && (
+                        <div className="absolute inset-0 bg-gradient-to-r from-luxury-600 to-luxury-700 transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-500" />
+                      )}
+                    </button>
+                  </form>
+
+                  {/* Trust Indicators */}
+                  <div className="mt-6 pt-6 border-t border-gray-200">
+                    <div className="flex flex-wrap items-center justify-center gap-6">
+                      {[
+                        {
+                          icon: CheckCircle,
+                          text: "Quick Response",
+                          color: "text-green-600",
+                        },
+                        {
+                          icon: CheckCircle,
+                          text: "Free Consultation",
+                          color: "text-blue-600",
+                        },
+                        {
+                          icon: CheckCircle,
+                          text: "Expert Team",
+                          color: "text-luxury-600",
+                        },
+                      ].map((item, idx) => {
+                        const Icon = item.icon;
+                        return (
+                          <div key={idx} className="flex items-center gap-2">
+                            <Icon className={`w-5 h-5 ${item.color}`} />
+                            <span className="text-sm font-semibold text-gray-700">
+                              {item.text}
+                            </span>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
                 </div>
               </div>
             </motion.div>
-          </motion.div>
-
-          {/* Right Column - Contact Form */}
-          <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            className="relative"
-          >
-            {/* Decorative Frame */}
-            <div className="absolute -inset-4 border-2 border-luxury-200/50 rounded-3xl -z-10" />
-
-            <div className="relative bg-white rounded-3xl shadow-2xl border border-luxury-100 overflow-hidden">
-              <div className="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-luxury-400 via-luxury-500 to-luxury-600" />
-
-              <div className="p-8 md:p-10">
-                <div className="flex items-center gap-4 mb-8">
-                  <div className="p-4 bg-gradient-to-br from-luxury-500 to-luxury-600 rounded-2xl shadow-lg">
-                    <Mail className="w-7 h-7 text-white" />
-                  </div>
-                  <div>
-                    <h3 className="text-2xl font-bold text-gray-900">
-                      Send Us a Message
-                    </h3>
-                    <p className="text-sm text-luxury-600 font-semibold">
-                      We'll respond within 24 hours
-                    </p>
-                  </div>
-                </div>
-
-                <form onSubmit={handleSubmit} className="space-y-6">
-                  {/* Name Input */}
-                  <div>
-                    <label className="block text-sm font-bold text-gray-700 mb-2">
-                      Your Name <span className="text-luxury-600">*</span>
-                    </label>
-                    <input
-                      type="text"
-                      name="name"
-                      value={formData.name}
-                      onChange={handleChange}
-                      required
-                      className="w-full px-5 py-4 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-luxury-500 focus:border-luxury-500 transition-all outline-none hover:border-luxury-300 bg-gray-50 focus:bg-white"
-                      placeholder="Enter your full name"
-                    />
-                  </div>
-
-                  {/* Phone Input */}
-                  <div>
-                    <label className="block text-sm font-bold text-gray-700 mb-2">
-                      Phone Number <span className="text-luxury-600">*</span>
-                    </label>
-                    <input
-                      type="tel"
-                      name="phone"
-                      value={formData.phone}
-                      onChange={handleChange}
-                      required
-                      className="w-full px-5 py-4 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-luxury-500 focus:border-luxury-500 transition-all outline-none hover:border-luxury-300 bg-gray-50 focus:bg-white"
-                      placeholder="Enter your phone number"
-                    />
-                  </div>
-
-                  {/* Service Select */}
-                  <div>
-                    <label className="block text-sm font-bold text-gray-700 mb-2">
-                      Service Interested In{" "}
-                      <span className="text-luxury-600">*</span>
-                    </label>
-                    <select
-                      name="service"
-                      value={formData.service}
-                      onChange={handleChange}
-                      className="w-full px-5 py-4 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-luxury-500 focus:border-luxury-500 transition-all outline-none hover:border-luxury-300 bg-gray-50 focus:bg-white"
-                    >
-                      <option>Majlis Furniture</option>
-                      <option>Custom Furniture Designs</option>
-                      <option>Special Design Solutions</option>
-                      <option>General Inquiry</option>
-                    </select>
-                  </div>
-
-                  {/* Message Textarea */}
-                  <div>
-                    <label className="block text-sm font-bold text-gray-700 mb-2">
-                      Your Message <span className="text-luxury-600">*</span>
-                    </label>
-                    <textarea
-                      name="message"
-                      value={formData.message}
-                      onChange={handleChange}
-                      required
-                      rows={5}
-                      className="w-full px-5 py-4 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-luxury-500 focus:border-luxury-500 transition-all resize-none outline-none hover:border-luxury-300 bg-gray-50 focus:bg-white"
-                      placeholder="Tell us about your project or inquiry..."
-                    ></textarea>
-                  </div>
-
-                  {/* Submit Button */}
-                  <button
-                    type="submit"
-                    disabled={isSubmitting}
-                    className="group w-full bg-gradient-to-r from-luxury-500 to-luxury-600 hover:from-luxury-600 hover:to-luxury-700 text-white py-5 rounded-xl font-bold text-lg transition-all hover:shadow-xl hover:scale-[1.02] flex items-center justify-center gap-3 relative overflow-hidden disabled:opacity-50 disabled:cursor-not-allowed"
-                  >
-                    <span className="relative z-10 flex items-center gap-3">
-                      {isSubmitting ? (
-                        <>
-                          <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                          Sending...
-                        </>
-                      ) : (
-                        <>
-                          <Send className="w-5 h-5" />
-                          Send Message
-                        </>
-                      )}
-                    </span>
-                    {!isSubmitting && (
-                      <div className="absolute inset-0 bg-gradient-to-r from-luxury-600 to-luxury-700 transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-500" />
-                    )}
-                  </button>
-                </form>
-
-                {/* Trust Badges */}
-                <div className="mt-8 pt-8 border-t border-gray-200">
-                  <div className="flex flex-wrap items-center justify-center gap-6 text-sm text-gray-600">
-                    <div className="flex items-center gap-2">
-                      <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
-                      <span className="font-semibold">Quick Response</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <div className="w-2 h-2 bg-luxury-500 rounded-full animate-pulse" />
-                      <span className="font-semibold">
-                        Professional Service
-                      </span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <div className="w-2 h-2 bg-blue-500 rounded-full animate-pulse" />
-                      <span className="font-semibold">Free Consultation</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

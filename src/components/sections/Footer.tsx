@@ -156,7 +156,7 @@ export default function Footer() {
             </div>
             <div>
               <p className="text-xs text-gray-400 mb-1">Location</p>
-              <p className="text-white font-semibold">Addis Ababa, Ethiopia</p>
+              <p className="text-white font-semibold">Adama,Ethiopia</p>
             </div>
           </div>
         </motion.div>
