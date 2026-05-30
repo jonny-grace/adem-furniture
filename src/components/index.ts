@@ -1,0 +1,9 @@
+export { default as Navigation } from "./ui/Navigation";
+export { default as SectionWrapper } from "./ui/SectionWrapper";
+export { default as Hero } from "./sections/Hero";
+export { default as About } from "./sections/About";
+export { default as Products } from "./sections/Products";
+export { default as Benefits } from "./sections/Benefits";
+export { default as Gallery } from "./sections/Gallery";
+export { default as Contact } from "./sections/Contact";
+export { default as Footer } from "./sections/Footer";
