@@ -81,7 +81,7 @@ export default function Navigation() {
                   scrolled ? "text-gradient-gold" : "text-white",
                 )}
               >
-                Adem Bilisuma
+                Adem Bilisuma Furniture
               </div>
               <div
                 className={cn(

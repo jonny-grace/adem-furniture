@@ -68,7 +68,7 @@ export default function Hero() {
     {
       icon: "⭐",
       title: "5.0 Rating",
-      desc: "500+ Reviews",
+      desc: "50+ Reviews",
       position: "bottom-32 right-16",
       delay: 0.8,
     },

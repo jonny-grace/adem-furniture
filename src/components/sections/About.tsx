@@ -54,10 +54,10 @@ export default function About() {
   ];
 
   const milestones = [
-    { value: "15+", label: "Years of Expertise", icon: "🏆" },
-    { value: "500+", label: "Satisfied Clients", icon: "😊" },
-    { value: "1000+", label: "Custom Pieces", icon: "🎨" },
-    { value: "100%", label: "Quality Assured", icon: "✨" },
+    { value: "3+", label: "Years of Expertise", icon: "🏆" },
+    { value: "25+", label: "Satisfied Clients", icon: "😊" },
+    { value: "50+", label: "Custom Pieces", icon: "🎨" },
+    { value: "100%", label: "Quality Assurance", icon: "✨" },
   ];
 
   const values = [
@@ -142,7 +142,7 @@ export default function About() {
                   ))}
                 </div>
                 <span className="text-gray-600 font-semibold">
-                  Trusted by 500+ Clients
+                  Trusted by 25+ Clients
                 </span>
               </motion.div>
             </div>
@@ -171,7 +171,7 @@ export default function About() {
               >
                 <div className="text-center p-4 bg-white rounded-xl shadow-md border border-luxury-100">
                   <div className="text-3xl font-bold text-luxury-600 mb-1">
-                    15+
+                    3+{" "}
                   </div>
                   <div className="text-xs text-gray-600 font-semibold">
                     Years
@@ -179,7 +179,7 @@ export default function About() {
                 </div>
                 <div className="text-center p-4 bg-white rounded-xl shadow-md border border-luxury-100">
                   <div className="text-3xl font-bold text-luxury-600 mb-1">
-                    500+
+                    50+
                   </div>
                   <div className="text-xs text-gray-600 font-semibold">
                     Clients
@@ -244,9 +244,7 @@ export default function About() {
                     <Award className="w-8 h-8 text-white" />
                   </div>
                   <div>
-                    <div className="text-3xl font-bold text-luxury-600">
-                      15+
-                    </div>
+                    <div className="text-3xl font-bold text-luxury-600">3+</div>
                     <div className="text-sm text-gray-700 font-semibold">
                       Years Legacy
                     </div>

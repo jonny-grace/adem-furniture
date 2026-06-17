@@ -152,7 +152,7 @@ export default function Products() {
                   ))}
                 </div>
                 <span className="text-sm text-gray-600 font-semibold">
-                  500+ Happy Customers
+                  25+ Happy Customers
                 </span>
               </div>
             </motion.div>
@@ -279,7 +279,7 @@ export default function Products() {
                 <div>
                   <div className="text-xs text-gray-500">Quality</div>
                   <div className="text-sm font-bold text-gray-900">
-                    Guaranteed
+                    Assurance
                   </div>
                 </div>
               </div>

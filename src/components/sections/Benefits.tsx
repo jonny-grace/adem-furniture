@@ -74,8 +74,8 @@ export default function Benefits() {
 
   const guarantees = [
     { icon: Clock, text: "Fast Delivery", subtext: "On-time, Every time" },
-    { icon: Shield, text: "100% Quality", subtext: "Guaranteed Excellence" },
-    { icon: Award, text: "Expert Team", subtext: "15+ Years Experience" },
+    { icon: Shield, text: "100% Quality", subtext: "Assurance" },
+    { icon: Award, text: "Expert Team", subtext: "3+ Years Experience" },
     { icon: Gift, text: "Best Value", subtext: "Premium at Fair Prices" },
   ];
 
