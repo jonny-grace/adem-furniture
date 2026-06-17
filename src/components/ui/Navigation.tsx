@@ -124,7 +124,7 @@ export default function Navigation() {
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.6 }}
-              className="ml-4 flex items-center gap-2 bg-gradient-to-r from-gold-500 to-gold-600 text-white px-6 py-3 rounded-full font-semibold hover:shadow-gold-lg transition-all transform hover:scale-105"
+              className="ml-4 flex items-center gap-2 bg-gradient-to-r from-gold-500 to-gold-600 text-white px-6 py-3 rounded-full font-semibold hover:shadow-gold-lg transition-all transform bg-orange-500 px-4 py-3 rounded hover:scale-105"
             >
               <Phone size={18} />
               <span className="hidden xl:inline">Call Now</span>
